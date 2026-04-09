@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bangkit Mandela — 2026</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Bangkit Mandela</h1>
+    <p>3D Generalist</p> <br>
+     <p>
+          A 1-year journeymen, started from March 2025, taught myself with plenty of tutorials. 
+          Using C4D + Arnold, and later on unreal engine. 
+          I have keen interest in storytelling and folklores. 
+          I find that 3D is an interesting medium to tell a story. 
+          Focus on clean topology, readability, and efficient workflows.
+         </p>
+  </header>
+
+  <!-- MODELING -->
+  <section class="section">
+    <div class="content">
+      <img src="assets/model.jpg" alt="3D Modeling work">
+      <div class="text">
+        <h2>Modeling & Texturing</h2>
+        <p>
+          For the first 3 months I learn the fundamentals. 
+          Topology, texture, and how to render properly. 
+          I fiddled with several modelling techniques from subdivision, to sculpting, and procedural. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+   <!-- ENV DESIGN -->
+  <section class="section alt">
+    <div class="content">
+     
+       <model-viewer
+      src="Assets/2-env/Clay1.glb"
+      alt="Environment Design"
+      auto-rotate
+      camera-controls
+      shadow-intensity="1"
+      style="width: 400px; height: 400px; background: transparent; flex-shrink: 0;"
+    ></model-viewer>
+
+      <div class="text">
+        <h2>Environment design</h2>
+        <p>
+          I try to conceptualize each environment to represent the idea of space within 3D workflow and storytelling technique. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION GRAPH -->
+  <section class="section">
+    <div class="content">
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+
+    <!-- Thumbnail trigger -->
+    <video
+      src="Assets/3-motion/K1-1014.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 200px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+  <!-- Thumbnail trigger -->
+    <video
+      src="Assets/3-motion/K1-1010.1.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 200px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+  <!-- Thumbnail trigger -->
+    <video
+      src="Assets/3-motion/K1-1009.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 200px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+  <!-- Thumbnail trigger -->
+    <video
+      src="Assets/3-motion/K1-1008.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 200px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+ </div>
+
+      <div class="text">
+        <h2>Motion Graphic</h2>
+        <p>
+                Interplay on shape, color, and motion. The first aspect that interest me the most when I started 3D journey. These are selection of my mograph exercises. 
+        Interplay on shape, color, and motion. These are selection of my mograph exercises. 
+
+        </p>
+      </div>
+    </div>
+  </section>
+
+<!-- ANIMATION -->
+<section class="section alt">
+  <div class="content">
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+
+    <!-- Thumbnail trigger -->
+    <video
+      src="Assets/4-anim/animation.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 300px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+    <!-- Thumbnail trigger -->
+    <video
+      src="Assets/4-anim/animation1.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 300px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+    <!-- Thumbnail trigger -->
+    <video
+      src="Assets/4-anim/animation2.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 300px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+
+    <!-- Thumbnail trigger -->
+    <video
+      src="Assets/4-anim/animation3.mp4"
+      muted
+      loop
+      playsinline
+      style="width: 300px; height: 200px; object-fit: cover; cursor: pointer; display: block;"
+      onclick="openVideoModal(this.src)"
+    ></video>
+</div>
+
+    <div class="text">
+      <h2>Animation</h2>
+      <p>
+        Short looping animations, camera movement, and motion
+        design fundamentals using Cinema 4D.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Overlay -->
+<div id="videoModal" style="
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+" onclick="closeVideoModal()">
+  <video id="modalVideo"
+    controls
+    autoplay
+    playsinline
+    style="max-width: 90vw; max-height: 85vh; display: block;"
+  ></video>
+</div>
+
+<script>
+  // Autoplay thumbnails on hover
+  document.querySelectorAll('video[onclick]').forEach(v => {
+    v.addEventListener('mouseenter', () => v.play());
+    v.addEventListener('mouseleave', () => v.pause());
+  });
+
+  function openVideoModal(src) {
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    modalVideo.src = src;
+    modal.style.display = 'flex';
+  }
+
+  function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    modal.style.display = 'none';
+    modalVideo.pause();
+    modalVideo.src = '';
+  }
+
+  // Close with Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeVideoModal();
+  });
+</script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Contact: bangkitmandela05@gmail.com</p>
+    <p>© 2026 Bangkit Mandela</p>
+  </footer>
+
+</body>
+</html>
